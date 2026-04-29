@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>Virtual Keyboard — Test Page</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, #1e293b 0%, transparent 50%),
+        radial-gradient(circle at 80% 90%, #312e81 0%, transparent 50%),
+        #0b1020;
+      color: #eaf2ff; padding: 32px 20px 60vh;
+    }
+    .wrap { max-width: 640px; margin: 0 auto; }
+    h1 { font-size: 28px; margin: 0 0 8px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p.lead { color: #9fb4d8; margin: 0 0 28px; font-size: 14px; line-height: 1.55; }
+    label { display: block; margin: 18px 0 6px; font-size: 13px; color: #bcd2ff; }
+    input, textarea {
+      width: 100%; padding: 14px 16px; font-size: 16px; color: #eaf2ff;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(120,180,255,0.2); border-radius: 12px;
+      outline: none; transition: border-color .2s, box-shadow .2s;
+      font-family: inherit;
+    }
+    input:focus, textarea:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 4px rgba(59,130,246,0.18);
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; }
+    .controls { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; }
+    button.api {
+      background: linear-gradient(180deg, #3b82f6, #2563eb);
+      border: 0; color: #fff; padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; cursor: pointer; font-weight: 500;
+      box-shadow: 0 6px 20px rgba(59,130,246,0.35);
+    }
+    button.api.ghost {
+      background: rgba(255,255,255,0.06); box-shadow: none;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .checklist {
+      margin-top: 28px; padding: 16px 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(120,180,255,0.15); border-radius: 12px;
+      font-size: 13px; line-height: 1.7; color: #bcd2ff;
+    }
+    .checklist b { color: #eaf2ff; }
+    code { background: rgba(0,0,0,0.35); padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Virtual Keyboard — Live Test</h1>
+    <p class="lead">
+      Tap any field below. The native OS keyboard is suppressed and the
+      <b>Cyber-glass</b> virtual keyboard slides up. Use this page to verify all
+      interactions work as expected.
+    </p>
+
+    <label for="f1">Single-line text</label>
+    <input id="f1" type="text" placeholder="Type here…" />
+
+    <div class="row">
+      <div>
+        <label for="f2">Email</label>
+        <input id="f2" type="email" placeholder="you@example.com" />
+      </div>
+      <div>
+        <label for="f3">Search</label>
+        <input id="f3" type="search" placeholder="Search…" />
+      </div>
+    </div>
+
+    <label for="f4">Multi-line textarea</label>
+    <textarea id="f4" placeholder="Try long-press on a, e, o, n…&#10;Drag the space bar to move the cursor (watch the caret bubble!).&#10;Hold backspace to delete faster and faster.&#10;Double-tap shift to lock caps."></textarea>
+
+    <label for="f5">🔒 Native system keyboard (opt-out via <code>data-no-virtual-keyboard</code>)</label>
+    <input id="f5" type="text" data-no-virtual-keyboard
+           placeholder="Tap me — the OS keyboard should appear, not the virtual one." />
+
+    <div class="controls">
+      <button class="api" onclick="VirtualKeyboard.open(document.getElementById('f1'))">Open on field 1</button>
+      <button class="api ghost" onclick="VirtualKeyboard.close()">Close</button>
+      <button class="api ghost" onclick="VirtualKeyboard.setSoundEnabled(false)">Mute</button>
+      <button class="api ghost" onclick="VirtualKeyboard.setSoundEnabled(true)">Unmute</button>
+    </div>
+
+    <div class="checklist">
+      <b>Checklist</b><br />
+      ✅ Tap a field → virtual keyboard slides up, native one stays hidden.<br />
+      ✅ Field 5 (with <code>data-no-virtual-keyboard</code>) → native OS keyboard appears, virtual one stays hidden.<br />
+      ✅ <b>Shift</b> once → next letter uppercase, then resets.<br />
+      ✅ <b>Double-tap Shift</b> → Caps Lock (orange glow).<br />
+      ✅ <b>Long-press</b> a, e, i, o, u, n, c → accent popup.<br />
+      ✅ <b>Drag the space bar</b> → caret snaps to nearest character; a mini caret bubble appears above the field; release with momentum to glide (inertia).<br />
+      ✅ <b>Hold backspace</b> → first delete fires immediately, then auto-repeat kicks in after ~380ms and accelerates the longer you hold (key turns red).<br />
+      ✅ <b>Two-finger swipe down</b> on the keyboard → dismiss.<br />
+      ✅ <code>window.VirtualKeyboard</code> API available (see buttons above).
+    </div>
+  </div>
+
+  <script src="/virtual-keyboard.js"></script>
+</body>
+</html>
